@@ -1,6 +1,14 @@
 #!/usr/bin/env python3
 """Measure Linux process disk read and write counters between two snapshots"""
 import sys
+
+if sys.argv[1:] in (["-h"], ["--help"]):
+    print("Usage: python3 proc-io-delta.py ELAPSED_SECONDS")
+    print(__doc__)
+    print('Concatenate two snapshots of /proc/PID/io for the same running process. Pass elapsed seconds. These are kernel accounting counters.')
+    print('Example: python3 proc-io-delta.py 5 < example.txt')
+    sys.exit(0)
+
 seconds = float(sys.argv[1])
 if not seconds > 0:
     sys.exit('Provide a positive interval in seconds')
